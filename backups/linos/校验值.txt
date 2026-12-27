@@ -1,0 +1,10 @@
+读书郎 G100A  LineageOS 18.1 系统备份  校验值
+生成时间: 2026-12-27    源设备序列号: 7d18f49f8829
+
+文件名      字节数        SHA-256
+boot.img    67108864  e0568d146d3ad34030bcde3011b96e7020968c69ce7f79b747306f2cb6c78c46
+super.img   4831838208  c1801a0641eb5d77a7b264db19421e657ececa4a1343ef1a02f1ed7fd6c0478f
+
+说明:
+- 两个镜像均由设备 /dev/block/by-name/ 直接读取，电脑端哈希与设备端 sha256sum 一致。
+- 用 certutil -hashfile 文件名 SHA256 可自行复核。

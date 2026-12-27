@@ -174,18 +174,59 @@ qdl firehose.mbn "boot:lk2nd.img"
 
 ---
 
-## 七、仓库内容与后续计划
+## 七、备份档案（两份机子备份）
+
+目前已经完成两份完整备份，详细说明、分区清单与 SHA-256 校验值放在 [`backups/`](backups/README.md)：
+
+| 备份 | 目录 | 内容 | 恢复方式 |
+| --- | --- | --- | --- |
+| ① **原厂系统 EDL 克隆**（2026-12-26） | [`backups/edl_dump_20261226/`](backups/edl_dump_20261226/README.md) | 9008（EDL）+ qdl v2.9.1 + firehose 按 GPT 只读回读：`partitions/` 44 个 GPT 分区镜像 + system 的 4 个分段、`system_full.img`（4.5 GB 完整 system）、`boot_CURRENT.bin`（原厂内核 + Magisk v23.0 补丁 ramdisk）、`boot_stock_v2.img` / `boot_stock_rebuilt.img`（纯原厂 boot，无 Magisk）、`gpt_raw.bin`、`gpt_partitions.csv`、qdl 日志等；**未导出 userdata**，约 10.3 GB | 9008 下用 qdl / QFIL 写回分区 |
+| ② **LineageOS 18.1 全系统备份**（2026-12-27） | [`backups/linos/`](backups/linos/README.md) | 从平板直接 `dd` 读出的、刷好并调整后可用的系统：`boot.img`（64 MB，lk2nd + LineageOS 内核与 ramdisk）、`super.img`（4.5 GB，动态分区容器：system / vendor / product / odm / system_ext）、`一键刷回.bat`、`校验值.txt`，另有 `.tar.gz` 压缩包（1.99 GB）；**不含用户数据**，约 6.6 GB | lk2nd fastboot 下 `fastboot flash` 或双击 `一键刷回.bat` |
+
+**我该用哪一份？**
+
+- 想**回到原厂系统 / 救砖 / 去掉 lk2nd** → 用 `backups/edl_dump_20261226/`：9008 下写回 `boot_stock_v2.img`（纯原厂 boot）与 `system_full.img`（完整 system）等分区
+- 想**回到刚才那套可用的 LineageOS 18.1** → 用 `backups/linos/`：进 lk2nd fastboot（关机按住音量下插 USB）→ 双击 `一键刷回.bat`，或手动 `fastboot flash boot boot.img` → `fastboot flash system super.img` → `fastboot continue`
+- 只想要**带 Root 的原厂状态** → 写回 `boot_CURRENT.bin`（原厂内核 + Magisk v23.0）
+- ⚠️ 刷回原厂 boot 会**覆盖 lk2nd**，第三方 fastboot 会消失；要继续用第三方系统，就不要动 `edl_dump_20261226` 里的 boot
+- 各目录 README 里有：47 个分区的完整清单、三个 boot 镜像的区别、全部关键镜像的 SHA-256、qdl 恢复命令与注意事项
+
+**仓库目录结构：**
+
+```text
+Readboy-G100A-Support（读书郎 G100A 支持）
+├── README.md                                ← 本文件（总览 + 刷机教程 + 备份档案）
+├── LICENSE                                  ← 禁止商用许可协议
+└── backups/                                 ← 两份机子备份的说明（大镜像不进 Git）
+    ├── README.md                            ← 备份总说明与对照表
+    ├── edl_dump_20261226/                   ← ① 原厂 EDL 克隆备份
+    │   ├── README.md                        ← 文件说明 / 分区表 / 校验值 / 恢复方法
+    │   ├── gpt_partitions.csv               ← GPT 分区表（47 个分区）
+    │   └── recovery_res_keys.txt            ← recovery res 公钥
+    └── linos/                               ← ② LineageOS 18.1 全系统备份
+        ├── README.md                        ← 文件说明 / 恢复方法 / 注意事项
+        ├── 使用说明.txt                      ← 原始使用说明
+        ├── 校验值.txt                        ← boot.img / super.img 的 SHA-256
+        └── 一键刷回.bat                      ← Windows 一键恢复脚本
+```
+
+> 完整镜像（`system_full.img`、`super.img`、`boot*.img` 及 `partitions/` 分区镜像等）单体最大 4.8 GB，远超 GitHub 仓库与 Release 单文件上限，目前保存在本机归档；后续会分卷压缩后通过 Releases 发布，本仓库先提供完整的说明、清单与校验值。
+
+---
+
+## 八、仓库内容与后续计划
 
 - [x] 建立仓库与刷机教程文档
+- [x] 整理两份机子备份（原厂 EDL 克隆 + LineageOS 18.1 全系统）的说明文档、分区表与校验值
 - [ ] 通过 Releases 发布原厂 `boot`、`aboot` 等分区备份（原厂系统克隆）
-- [ ] 通过 Releases 发布本人刷机后调整过的系统镜像
+- [ ] 通过 Releases 发布本人刷机后调整过的系统镜像（`linos` 备份）
 - [ ] 通过 Releases 发布适配 G100A 的 lk2nd 与相关排错笔记
 
 > 欢迎通过 Issues 反馈刷机结果、补充排错经验，或提交你的 G100A 原厂分区备份。
 
 ---
 
-## 八、参考与致谢
+## 九、参考与致谢
 
 - [lk2nd](https://github.com/msm8916-mainline/lk2nd) — 高通 msm8916 / msm8952 平台的第三方二级引导
 - [LineageOS](https://lineageos.org/) — 第三方 Android 系统
