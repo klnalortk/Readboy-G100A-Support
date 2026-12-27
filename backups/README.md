@@ -85,9 +85,41 @@ certutil -hashfile .\edl_dump_20261226\boot_stock_v2.img SHA256
 
 > 更多文件（`boot_stock_rebuilt.img`、`gpt_raw.bin`、`recovery.img`、`modem.img`、`oem.img`、`persist.img` 等）的 SHA-256 见 `edl_dump_20261226/README.md` 第六节。
 
-## 五、归档说明
+## 五、归档与 Releases 下载
 
-- 这些备份文件单体达 4.8 GB，远超 Git 仓库单文件限制，因此**不直接放进 Git 仓库**；仓库内（`backups/`）只收录两份 README 与小体积的文本清单/脚本，完整镜像在本机归档，后续通过 GitHub Releases 分卷发布。
+- 这些备份文件单体达 4.8 GB，远超 Git 仓库单文件限制，因此**不直接放进 Git 仓库**；仓库内（`backups/`）只收录两份 README 与小体积的文本清单/脚本。
+- 完整镜像已压缩并通过 Release [`backup-2026-12-27`](https://github.com/klnalortk/Readboy-G100A-Support/releases/tag/backup-2026-12-27) 发布：
+
+| Release 资产 | 大小 | 对应备份 | 说明 |
+| --- | ---: | --- | --- |
+| `G100A-stock-EDL-dump-20261226.7z.001` ~ `.004` | 4 卷共 6,237,020,509 B | ① 原厂 EDL 克隆 | **4 卷全部下载**；每卷 1900 MiB；7z（LZMA2）分卷压缩，用 7-Zip 右键 `.001` → 提取即可自动合并解压，得到整个 `edl_dump_20261226/` 目录（约 10.3 GB，81 个文件，含 `README.md`） |
+| `G100A-LOS18.1-backup-20261227.tar.gz` | 1,990,706,877 B | ② LineageOS 18.1 全系统 | 单个文件，与 `linos/` 目录内容一致（包内：`boot.img`、`super.img`、`readme.txt`、`flash-back.bat`、`checksums.txt`），`tar.exe -xzf` 或 7-Zip 解压 |
+| `SHA256SUMS.txt` | 585 B | 校验值 | 4 个分卷 + `tar.gz` 的 SHA-256 |
+| `G100A-stock-EDL-dump-20261226.7z.filelist.txt` | 8,874 B | 文件清单 | 原厂压缩包内 81 个文件的完整列表（体积 / 时间 / CRC） |
+
+**分卷 SHA-256：**
+
+| 文件 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| `G100A-stock-EDL-dump-20261226.7z.001` | 1,992,294,400 | `3f2b8d14e5758c54a29de1654133e076d1de09ab8e2b0ce7c5f3c9730512446f` |
+| `G100A-stock-EDL-dump-20261226.7z.002` | 1,992,294,400 | `f279b2380c31381447c23d24d494c420c3a682ce2042740a5b7fa5828663234d` |
+| `G100A-stock-EDL-dump-20261226.7z.003` | 1,992,294,400 | `2c6d2aa932b32378a00670a645f9f1b98bfe674b79830fdcdc66d9e071b55c8e` |
+| `G100A-stock-EDL-dump-20261226.7z.004` | 260,137,309 | `033588dca7c718e890bfc482a25724f655206fad2181d3db27bd11919d790db8` |
+| `G100A-LOS18.1-backup-20261227.tar.gz` | 1,990,706,877 | `8fec8227329791eff2d5d3f373552ddfdb20362538e93aa8aef05d3737cc54a0` |
+
+**解压方式：**
+
+- **原厂 7z 分卷**：4 个分卷放同一目录 → 安装 [7-Zip](https://www.7-zip.org/) → 右键 `G100A-stock-EDL-dump-20261226.7z.001` → 7-Zip → 提取到当前位置（会自动读取 `.002`~`.004`，无需手动合并）；或命令行 `7z x G100A-stock-EDL-dump-20261226.7z.001`。
+- 手动合并（可选）：
+
+```bat
+copy /b G100A-stock-EDL-dump-20261226.7z.001+G100A-stock-EDL-dump-20261226.7z.002+G100A-stock-EDL-dump-20261226.7z.003+G100A-stock-EDL-dump-20261226.7z.004 G100A-stock-EDL-dump-20261226.7z
+```
+
+  合并后的 `.7z` 应为 6,237,020,509 字节，再用 7-Zip 解压。
+- **LOS 整包**：`tar.exe -xzf G100A-LOS18.1-backup-20261227.tar.gz`（Windows 10/11 自带）或用 7-Zip 解压，之后按 [`linos/README.md`](linos/README.md) 恢复。
+
+> 解压后原厂备份的完整文件说明、分区清单与镜像 SHA-256 见 [`edl_dump_20261226/README.md`](edl_dump_20261226/README.md)。
 - **禁止商用**：严禁倒卖固件、付费刷机、打包售卖等任何商业用途；原厂固件版权归读书郎（Readboy）及原权利人所有。
 - 刷机有风险，操作前请核对 SHA-256；因误操作造成的后果由操作者自行承担。
 

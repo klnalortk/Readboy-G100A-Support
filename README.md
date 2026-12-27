@@ -210,7 +210,36 @@ Readboy-G100A-Support（读书郎 G100A 支持）
         └── 一键刷回.bat                      ← Windows 一键恢复脚本
 ```
 
-> 完整镜像（`system_full.img`、`super.img`、`boot*.img` 及 `partitions/` 分区镜像等）单体最大 4.8 GB，远超 GitHub 仓库与 Release 单文件上限，目前保存在本机归档；后续会分卷压缩后通过 Releases 发布，本仓库先提供完整的说明、清单与校验值。
+### Releases 下载（已发布）
+
+完整镜像已压缩并通过 Release [`backup-2026-12-27`](https://github.com/klnalortk/Readboy-G100A-Support/releases/tag/backup-2026-12-27) 发布：
+
+| Release 资产 | 大小 | 对应备份 | 说明 |
+| --- | ---: | --- | --- |
+| `G100A-stock-EDL-dump-20261226.7z.001` ~ `.004` | 4 卷共 6,237,020,509 B | ① 原厂 EDL 克隆 | **4 个分卷都要下载**，用 7-Zip 右键 `.001` 解压即可（自动识别全部分卷）；解压出 `edl_dump_20261226/`（约 10.3 GB，81 个文件，含 `README.md`） |
+| `G100A-LOS18.1-backup-20261227.tar.gz` | 1,990,706,877 B | ② LineageOS 18.1 全系统 | 单文件（内含 `boot.img`、`super.img`、`readme.txt`、`flash-back.bat`、`checksums.txt`），Windows 用 `tar.exe -xzf` 或 7-Zip 解压 |
+| `SHA256SUMS.txt` | 585 B | 校验值 | 4 个分卷 + `tar.gz` 的 SHA-256 |
+| `G100A-stock-EDL-dump-20261226.7z.filelist.txt` | 8,874 B | 文件清单 | 原厂压缩包内 81 个文件的完整列表（体积 / 时间 / CRC） |
+
+- 分卷大小：每卷 1900 MiB（1,992,294,400 字节），低于 GitHub Release 单文件 2 GiB 上限；请保持文件名 `.001`~`.004` 且放在同一目录，缺一卷都解压不了。
+- 校验：下载后先核对 `SHA256SUMS.txt` 或下方「压缩包 SHA-256 速查」；解压后再核对关键镜像（见各备份目录 README）的 SHA-256。
+- 手动合并（可选，一般直接用 7-Zip 提取 `.001` 即可）：
+
+```bat
+copy /b G100A-stock-EDL-dump-20261226.7z.001+G100A-stock-EDL-dump-20261226.7z.002+G100A-stock-EDL-dump-20261226.7z.003+G100A-stock-EDL-dump-20261226.7z.004 G100A-stock-EDL-dump-20261226.7z
+```
+
+> 完整解压与恢复说明见 Release 页面说明与 [`backups/README.md`](backups/README.md)。
+
+### 压缩包 SHA-256 速查
+
+| 文件 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| `G100A-stock-EDL-dump-20261226.7z.001` | 1,992,294,400 | `3f2b8d14e5758c54a29de1654133e076d1de09ab8e2b0ce7c5f3c9730512446f` |
+| `G100A-stock-EDL-dump-20261226.7z.002` | 1,992,294,400 | `f279b2380c31381447c23d24d494c420c3a682ce2042740a5b7fa5828663234d` |
+| `G100A-stock-EDL-dump-20261226.7z.003` | 1,992,294,400 | `2c6d2aa932b32378a00670a645f9f1b98bfe674b79830fdcdc66d9e071b55c8e` |
+| `G100A-stock-EDL-dump-20261226.7z.004` | 260,137,309 | `033588dca7c718e890bfc482a25724f655206fad2181d3db27bd11919d790db8` |
+| `G100A-LOS18.1-backup-20261227.tar.gz` | 1,990,706,877 | `8fec8227329791eff2d5d3f373552ddfdb20362538e93aa8aef05d3737cc54a0` |
 
 ---
 
@@ -218,9 +247,9 @@ Readboy-G100A-Support（读书郎 G100A 支持）
 
 - [x] 建立仓库与刷机教程文档
 - [x] 整理两份机子备份（原厂 EDL 克隆 + LineageOS 18.1 全系统）的说明文档、分区表与校验值
-- [ ] 通过 Releases 发布原厂 `boot`、`aboot` 等分区备份（原厂系统克隆）
-- [ ] 通过 Releases 发布本人刷机后调整过的系统镜像（`linos` 备份）
-- [ ] 通过 Releases 发布适配 G100A 的 lk2nd 与相关排错笔记
+- [x] 通过 Releases 发布原厂 EDL 克隆备份（`G100A-stock-EDL-dump-20261226.7z.001` ~ `.004`，4 卷分卷）
+- [x] 通过 Releases 发布刷机后调整过的系统镜像（`G100A-LOS18.1-backup-20261227.tar.gz`）
+- [ ] 后期补充适配 G100A 的 lk2nd 单独发布包与更多排错笔记
 
 > 欢迎通过 Issues 反馈刷机结果、补充排错经验，或提交你的 G100A 原厂分区备份。
 
